@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Paróquia Nossa Senhora Aparecida</title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <!-- QRCode.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <style>
+        /* 
+           =====================================================
+           PALETA DE CORES - TEMA NOSSA SENHORA APARECIDA
+           =====================================================
+        */
+        :root {
+            --ns-blue: #004a8d;        /* Azul do Manto */
+            --ns-blue-dark: #003366;   /* Azul Escuro */
+            --ns-gold: #d4af37;        /* Dourado Envelhecido */
+            --ns-gold-light: #f3e5ab;  /* Dourado Claro */
+            --ns-white: #fafafa;       /* Branco Imaculado */
+            --ns-cream: #f5f5f0;       /* Creme suave */
+            --color-text-dark: #2c2c2c;
+            --color-text-light: #ffffff;
+            
+            --glass-bg: rgba(255, 255, 255, 0.92);
+            --glass-border: rgba(212, 175, 55, 0.3);
+        }
+
+        /* Reset e Base */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html, body { 
+            height: 100%; 
+            width: 100%; 
+            /* Permite rolagem se o conteúdo exceder a tela (importante para mobile) */
+            overflow-x: hidden; 
+            overflow-y: auto;
+            font-family: 'Cormorant Garamond', serif;
+            background-color: var(--ns-cream);
+            color: var(--color-text-dark);
+        }
+
+        /* =====================================================
+           LAYERS DE BACKGROUND
+           ===================================================== */
+        .wallpaper-layer {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url('./src/wallpaper.png'); 
+            background-size: cover;
+            background-position: center;
+            z-index: 0;
+        }
+
+        .overlay-gradient {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at center, rgba(255,255,255,0.3) 0%, rgba(0, 74, 141, 0.4) 100%);
+            z-index: 1;
+        }
+
+        /* =====================================================
+           INTERFACE PRINCIPAL
+           ===================================================== */
+        .app-interface {
+            position: relative;
+            z-index: 10;
+            width: 100vw;
+            min-height: 100vh; /* Altura mínima de 100% */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1rem;
+            /* Espaço extra no rodapé para não brigar com o badge */
+            padding-bottom: 4rem; 
+        }
+
+        /* Header */
+        .header-box {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 1.5rem 3rem;
+            text-align: center;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 10px 40px rgba(0, 74, 141, 0.15);
+            animation: slideDown 0.8s ease-out;
+            position: relative;
+            overflow: hidden;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .header-box::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--ns-gold), transparent);
+        }
+
+        .header-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            font-weight: 700;
+            color: var(--ns-blue);
+            letter-spacing: 0.05em;
+            text-shadow: 0 2px 0 rgba(255,255,255,0.5);
+            margin-bottom: 0.25rem;
+        }
+
+        .header-subtitle {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+            font-weight: 500;
+            color: var(--color-text-dark);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        /* Grid de Botões */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            width: 100%;
+            max-width: 1100px;
+        }
+
+        /* Botão Card */
+        .menu-btn {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2.5rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 1s ease-out backwards;
+        }
+
+        .menu-btn:nth-child(1) { animation-delay: 0.2s; }
+        .menu-btn:nth-child(2) { animation-delay: 0.35s; }
+        .menu-btn:nth-child(3) { animation-delay: 0.5s; }
+
+        .menu-btn::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 5px;
+            background: var(--ns-gold);
+            opacity: 0.8;
+        }
+
+        .menu-btn:hover, .menu-btn:focus {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 74, 141, 0.2);
+            border-color: var(--ns-gold);
+        }
+
+        .menu-btn:active { transform: scale(0.98); }
+
+        /* Ícones */
+        .icon-circle {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease;
+            background: linear-gradient(135deg, var(--ns-blue), var(--ns-blue-dark));
+            color: white;
+            border: 3px solid var(--ns-gold-light);
+            box-shadow: 0 5px 15px rgba(0, 74, 141, 0.3);
+        }
+
+        .menu-btn:hover .icon-circle {
+            transform: scale(1.05);
+            border-color: var(--ns-gold);
+        }
+
+        .icon-circle i { font-size: 2.5rem; }
+
+        .btn-text {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--ns-blue-dark);
+            letter-spacing: 0.03em;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        /* Footer */
+        .footer-badge {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            color: var(--ns-blue);
+            border: 1px solid var(--ns-gold);
+            z-index: 100;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* =====================================================
+           MODALS
+           ===================================================== */
+        .modal-content {
+            background: var(--ns-cream);
+            border: none;
+            border-radius: 20px;
+            color: var(--color-text-dark);
+            border: 2px solid var(--glass-border);
+        }
+        
+        .modal-header {
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            background: linear-gradient(to right, var(--ns-blue), var(--ns-blue-dark));
+            border-radius: 18px 18px 0 0;
+            flex-shrink: 0;
+            padding: 1.5rem;
+            color: white;
+            position: relative;
+        }
+
+        .modal-title {
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: white;
+        }
+
+        .modal-header .btn-close {
+            filter: invert(1);
+            opacity: 0.8;
+        }
+
+        .modal-body {
+            padding: 2rem;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* Schedule Styles */
+        .schedule-section { margin-bottom: 2rem; }
+        
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--ns-blue);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--ns-gold-light);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .schedule-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 0.75rem;
+            border-left: 4px solid var(--ns-gold);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+        }
+
+        .schedule-day { 
+            font-weight: 700; 
+            color: var(--ns-blue-dark); 
+            font-size: 1.1rem;
+        }
+
+        .schedule-time {
+            color: var(--ns-blue);
+            font-weight: 600;
+            text-align: right;
+            font-size: 1.1rem;
+        }
+
+        .schedule-note {
+            font-size: 0.85rem;
+            color: var(--color-text-dark);
+            font-style: italic;
+            opacity: 0.7;
+            display: block;
+            margin-top: 0.25rem;
+        }
+
+        /* Social Cards */
+        .social-card {
+            display: flex;
+            align-items: center;
+            background: white;
+            border-radius: 16px;
+            padding: 1.25rem;
+            margin-bottom: 1.25rem;
+            border-left: 5px solid var(--ns-blue);
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.03);
+            text-decoration: none; /* Para link direto se desejado */
+        }
+
+        .social-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.08);
+            border-left-color: var(--ns-gold);
+        }
+
+        .social-card i {
+            font-size: 2rem;
+            margin-right: 1.25rem;
+            width: 40px;
+            text-align: center;
+            color: var(--ns-blue);
+        }
+
+        .social-info h5 { margin: 0; font-size: 1.1rem; font-weight: 700; font-family: 'Cinzel', serif; }
+        .social-info span { font-size: 1rem; color: var(--color-text-dark); font-weight: 400; }
+
+        /* Social Colors Hover */
+        .card-instagram:hover { border-color: #E1306C; } .card-instagram:hover i { color: #E1306C; }
+        .card-facebook:hover { border-color: #1877F2; } .card-facebook:hover i { color: #1877F2; }
+        .card-youtube:hover { border-color: #FF0000; } .card-youtube:hover i { color: #FF0000; }
+        .card-whatsapp:hover { border-color: #25D366; } .card-whatsapp:hover i { color: #25D366; }
+
+        /* QR Code Container */
+        .donation-qr-area {
+            text-align: center;
+            padding: 1rem;
+            background: white;
+            border-radius: 16px;
+            border: 1px solid var(--ns-gold-light);
+        }
+        
+        #qrcode-donation {
+            width: 250px;
+            height: 250px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .donation-info {
+            margin-top: 1.5rem;
+            font-size: 1rem;
+            color: var(--color-text-dark);
+        }
+        
+        .donation-info strong {
+            color: var(--ns-blue-dark);
+            display: block;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            font-family: monospace;
+            background: #eee;
+            padding: 0.5rem;
+            border-radius: 4px;
+            word-break: break-all;
+        }
+
+        /* Animações */
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* =====================================================
+           RESPONSIVIDADE - MOBILE
+           ===================================================== */
+        @media (max-width: 768px) {
+            .app-interface {
+                justify-content: flex-start; /* Alinha no topo em mobile */
+                padding-top: 2rem;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr; /* 1 coluna */
+                max-width: 400px;
+            }
+            
+            .menu-btn {
+                flex-direction: row; /* Botão horizontal */
+                justify-content: flex-start;
+                padding: 1.5rem;
+                text-align: left;
+            }
+            
+            .menu-btn::after {
+                width: 5px;
+                height: 100%;
+                top: 0; bottom: 0; left: 0; right: auto;
+            }
+            
+            .icon-circle {
+                width: 60px;
+                height: 60px;
+                margin: 0;
+                flex-shrink: 0;
+            }
+            
+            .icon-circle i { font-size: 1.8rem; }
+            
+            .btn-text { font-size: 1.1rem; }
+
+            .footer-badge {
+                bottom: 0.5rem;
+                right: 0.5rem;
+                font-size: 0.65rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LAYERS BACKGROUND -->
+    <div class="wallpaper-layer"></div>
+    <div class="overlay-gradient"></div>
+
+    <!-- INTERFACE DO APP -->
+    <div class="app-interface">
+        
+        <div class="header-box">
+            <h1 class="header-title">NOSSA SENHORA APARECIDA</h1>
+            <h2 class="header-subtitle">Paróquia Alfenas</h2>
+        </div>
+
+        <div class="menu-grid">
+            
+            <!-- BOTÃO OFERTA E DÍZIMO -->
+            <button class="menu-btn btn-oferta" data-bs-toggle="modal" data-bs-target="#modalOferta">
+                <div class="icon-circle"><i class="bi bi-heart-fill"></i></div>
+                <span class="btn-text">Oferta e Dízimo</span>
+            </button>
+
+            <!-- BOTÃO HORÁRIOS -->
+            <button class="menu-btn btn-horarios" data-bs-toggle="modal" data-bs-target="#modalHorarios">
+                <div class="icon-circle"><i class="bi bi-clock-fill"></i></div>
+                <span class="btn-text">Horários</span>
+            </button>
+
+            <!-- BOTÃO REDES SOCIAIS -->
+            <button class="menu-btn btn-social" data-bs-toggle="modal" data-bs-target="#modalRedesSociais">
+                <div class="icon-circle"><i class="bi bi-share-fill"></i></div>
+                <span class="btn-text">Redes Sociais</span>
+            </button>
+
+        </div>
+
+        <div class="footer-badge">PASCOM</div>
+    </div>
+
+<!-- MODAL DOAÇÃO -->
+<div class="modal fade" id="modalOferta" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-fullscreen-sm-down">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-heart-fill me-2"></i>Faça sua Doação</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="donation-qr-area">
+                    <h6 style="font-family:'Cinzel'; color:var(--ns-blue-dark); margin-bottom:1rem;">
+                        Escaneie o QR Code PIX
+                    </h6>
+
+                    <div id="qrcode-donation"></div>
+
+                    <div class="donation-info">
+                        <p>Ou copie o código PIX manualmente:</p>
+
+                        <strong id="pix-code-display">Carregando código PIX...</strong>
+
+                        <button
+                            type="button"
+                            class="btn btn-primary mt-3"
+                            id="copy-pix-btn"
+                            style="
+                                background: linear-gradient(135deg, var(--ns-blue), var(--ns-blue-dark));
+                                border: none;
+                                border-radius: 12px;
+                                padding: 0.75rem 1.25rem;
+                                font-family: 'Cinzel', serif;
+                                font-weight: 600;
+                            "
+                        >
+                            <i class="bi bi-copy me-2"></i>Copiar código PIX
+                        </button>
+
+                        <p
+                            id="copy-feedback"
+                            style="
+                                display: none;
+                                margin-top: 0.75rem;
+                                color: #198754;
+                                font-weight: 700;
+                            "
+                        >
+                            <i class="bi bi-check-circle me-1"></i>Código PIX copiado com sucesso
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- MODAL HORÁRIOS -->
+    <div class="modal fade" id="modalHorarios" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg modal-fullscreen-sm-down">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-clock-fill me-2"></i>Horários e Atividades</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="schedule-section">
+                        <h6 class="section-title"><i class="bi bi-calendar-heart me-2"></i>Santa Missa</h6>
+                        <p style="font-size:0.95rem; font-weight:700; color:var(--ns-blue); margin-bottom:0.5rem;">Matriz Nossa Senhora Aparecida</p>
+                        <div class="schedule-row"><span class="schedule-day">Quarta-feira</span><span class="schedule-time">19h</span></div>
+                        <div class="schedule-row"><span class="schedule-day">Sábado</span><span class="schedule-time">15h e 19h</span></div>
+                        <div class="schedule-row"><span class="schedule-day">Domingo</span><span class="schedule-time">07h, 09h e 19h</span></div>
+
+                        <p style="font-size:0.95rem; font-weight:700; color:var(--ns-blue); margin:1rem 0 0.5rem 0;">Capela Boa Esperança</p>
+                        <div class="schedule-row"><span class="schedule-day">Quinta-feira</span><span class="schedule-time">19h</span></div>
+
+                        <p style="font-size:0.95rem; font-weight:700; color:var(--ns-blue); margin:1rem 0 0.5rem 0;">Capela Bom Jesus</p>
+                        <div class="schedule-row">
+                            <span class="schedule-day">Sexta-feira</span>
+                            <span class="schedule-time">19h <span class="schedule-note">*Exceto na 1ª sexta do mês</span></span>
+                        </div>
+                    </div>
+
+                    <div class="schedule-section">
+                        <h6 class="section-title"><i class="bi bi-chat-heart me-2"></i>Confissões (Matriz)</h6>
+                        <div class="schedule-row"><span class="schedule-day">Quarta e Sexta</span><span class="schedule-time">14h às 16h</span></div>
+                    </div>
+
+                    <div class="schedule-section">
+                        <h6 class="section-title"><i class="bi bi-people-fill me-2"></i>Grupos de Oração</h6>
+                        <div class="schedule-row"><span class="schedule-day">Terça-feira <br><small style="font-weight:400">Terço dos Homens (Matriz)</small></span><span class="schedule-time">20h</span></div>
+                        <div class="schedule-row"><span class="schedule-day">Quarta-feira <br><small style="font-weight:400">Terço das Mulheres (Matriz)</small></span><span class="schedule-time">18h</span></div>
+                        <div class="schedule-row"><span class="schedule-day">Quinta-feira <br><small style="font-weight:400">RCC (Capela Bom Jesus)</small></span><span class="schedule-time">14h30 e 19h</span></div>
+                        <div class="schedule-row"><span class="schedule-day">Sábado <br><small style="font-weight:400">Resgatados pelo Amor</small></span><span class="schedule-time">19h</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL REDES SOCIAIS -->
+    <div class="modal fade" id="modalRedesSociais" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg modal-fullscreen-sm-down">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-share-fill me-2"></i>Redes Sociais</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-center text-muted mb-4">Acesse nossas redes:</p>
+
+                    <a href="https://www.instagram.com/paroquians_aparecida/" target="_blank" class="social-card card-instagram">
+                        <i class="bi bi-instagram"></i>
+                        <div class="social-info"><h5>Instagram</h5><span>@paroquians_aparecida</span></div>
+                    </a>
+
+                    <a href="https://www.facebook.com/aparecida.alfenas" target="_blank" class="social-card card-facebook">
+                        <i class="bi bi-facebook"></i>
+                        <div class="social-info"><h5>Facebook</h5><span>aparecida.alfenas</span></div>
+                    </a>
+
+                    <a href="https://wa.me/553532921141" target="_blank" class="social-card card-whatsapp">
+                        <i class="bi bi-whatsapp"></i>
+                        <div class="social-info"><h5>WhatsApp</h5><span>(35) 3292-1141</span></div>
+                    </a>
+
+                    <a href="https://www.youtube.com/@paroquianossasenhoraaparec7416" target="_blank" class="social-card card-youtube">
+                        <i class="bi bi-youtube"></i>
+                        <div class="social-info"><h5>YouTube</h5><span>Paróquia Nossa Senhora Aparecida</span></div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL QR CODE GENÉRICO -->
+    <div class="modal fade" id="modalQRDisplay" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content">
+                <div class="modal-header" style="background: var(--ns-blue);">
+                    <h5 class="modal-title" id="qr-modal-title">QR Code</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center p-4">
+                    <div id="qrcode-container"></div>
+                    <p id="qr-instructions" style="margin-top: 1rem; color: var(--ns-blue); font-weight: 600;">Aponte a câmera do seu celular</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+    // ==================================================
+    // 1. UTILITÁRIOS PIX
+    // ==================================================
+    function formatField(id, value) {
+        return id + String(value.length).padStart(2, '0') + value;
+    }
+
+    function removeAcentos(texto) {
+        return texto
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function crc16(str) {
+        let crc = 0xFFFF;
+
+        for (let i = 0; i < str.length; i++) {
+            crc ^= str.charCodeAt(i) << 8;
+
+            for (let j = 0; j < 8; j++) {
+                if ((crc & 0x8000) !== 0) {
+                    crc = (crc << 1) ^ 0x1021;
+                } else {
+                    crc = crc << 1;
+                }
+                crc &= 0xFFFF;
+            }
+        }
+
+        return crc.toString(16).toUpperCase().padStart(4, '0');
+    }
+
+    function gerarPayloadPix({ chave, nome, cidade, valor = null, txid = "***" }) {
+        const nomeLimpo = removeAcentos(nome).toUpperCase().substring(0, 25);
+        const cidadeLimpa = removeAcentos(cidade).toUpperCase().substring(0, 15);
+
+        const gui = formatField("00", "br.gov.bcb.pix");
+        const chavePix = formatField("01", chave);
+        const merchantAccountInfo = formatField("26", gui + chavePix);
+
+        const payloadFormatIndicator = "000201";
+        const merchantCategoryCode = "52040000";
+        const transactionCurrency = "5303986";
+        const countryCode = "5802BR";
+        const merchantName = formatField("59", nomeLimpo);
+        const merchantCity = formatField("60", cidadeLimpa);
+        const additionalDataField = formatField("62", formatField("05", txid));
+
+        let transactionAmount = "";
+        if (valor !== null && valor !== "" && !isNaN(valor)) {
+            transactionAmount = formatField("54", Number(valor).toFixed(2));
+        }
+
+        const payloadSemCRC =
+            payloadFormatIndicator +
+            merchantAccountInfo +
+            merchantCategoryCode +
+            transactionCurrency +
+            transactionAmount +
+            countryCode +
+            merchantName +
+            merchantCity +
+            additionalDataField +
+            "6304";
+
+        const crc = crc16(payloadSemCRC);
+
+        return payloadSemCRC + crc;
+    }
+
+    // ==================================================
+    // 2. QR CODE PIX
+    // ==================================================
+    let donationQrGenerated = false;
+    let pixPayloadAtual = "";
+
+    document.addEventListener("DOMContentLoaded", function () {
+        const modalDoacao = document.getElementById("modalDoacao");
+        const copyBtn = document.getElementById("copy-pix-btn");
+
+        modalDoacao.addEventListener("shown.bs.modal", function () {
+            generateDonationQR();
+        });
+
+        copyBtn.addEventListener("click", copiarPix);
+    });
+
+    function generateDonationQR() {
+        const container = document.getElementById("qrcode-donation");
+        const pixCodeDisplay = document.getElementById("pix-code-display");
+
+        if (!container || !pixCodeDisplay) return;
+
+        if (typeof QRCode === "undefined") {
+            container.innerHTML = "<p>Erro ao carregar a biblioteca de QR Code.</p>";
+            pixCodeDisplay.textContent = "Erro ao gerar código PIX.";
+            return;
+        }
+
+        if (donationQrGenerated) return;
+
+        pixPayloadAtual = gerarPayloadPix({
+            chave: "20775128002420",
+            nome: "Nossa Senhora Aparecida",
+            cidade: "Alfenas",
+            valor: null,
+            txid: "***"
+        });
+
+        pixCodeDisplay.textContent = pixPayloadAtual;
+        container.innerHTML = "";
+
+        new QRCode(container, {
+            text: pixPayloadAtual,
+            width: 240,
+            height: 240,
+            colorDark: "#003366",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.M
+        });
+
+        donationQrGenerated = true;
+    }
+
+    async function copiarPix() {
+        const feedback = document.getElementById("copy-feedback");
+        const pixCodeDisplay = document.getElementById("pix-code-display");
+
+        const texto = pixPayloadAtual || pixCodeDisplay.textContent.trim();
+
+        if (!texto || texto === "Carregando código PIX...") return;
+
+        try {
+            await navigator.clipboard.writeText(texto);
+
+            feedback.style.display = "block";
+
+            setTimeout(() => {
+                feedback.style.display = "none";
+            }, 2500);
+        } catch (error) {
+            console.error("Erro ao copiar PIX:", error);
+            alert("Não foi possível copiar o código PIX.");
+        }
+    }
+
+    // ==================================================
+    // 3. QR CODE GENÉRICO
+    // ==================================================
+    function openQRCode(title, url) {
+        const container = document.getElementById("qrcode-container");
+        const modalTitle = document.getElementById("qr-modal-title");
+
+        container.innerHTML = "";
+
+        new QRCode(container, {
+            text: url,
+            width: 236,
+            height: 236,
+            colorDark: "#003366",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H
+        });
+
+        modalTitle.innerHTML = `<i class="bi bi-qr-code me-2"></i>${title}`;
+
+        const qrModal = new bootstrap.Modal(document.getElementById("modalQRDisplay"));
+        qrModal.show();
+    }
+</script>
+</body>
+</html>
