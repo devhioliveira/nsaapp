@@ -482,7 +482,7 @@
     <div class="modal-dialog modal-dialog-centered modal-lg modal-fullscreen-sm-down">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title"><i class="bi bi-heart-fill me-2"></i>Faça sua Doação</h5>
+                <h5 class="modal-title"><i class="bi bi-heart-fill me-2"></i>Faça sua Oferta ou Dízimo</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body">
@@ -568,7 +568,7 @@
                         <div class="schedule-row"><span class="schedule-day">Terça-feira <br><small style="font-weight:400">Terço dos Homens (Matriz)</small></span><span class="schedule-time">20h</span></div>
                         <div class="schedule-row"><span class="schedule-day">Quarta-feira <br><small style="font-weight:400">Terço das Mulheres (Matriz)</small></span><span class="schedule-time">18h</span></div>
                         <div class="schedule-row"><span class="schedule-day">Quinta-feira <br><small style="font-weight:400">RCC (Capela Bom Jesus)</small></span><span class="schedule-time">14h30 e 19h</span></div>
-                        <div class="schedule-row"><span class="schedule-day">Sábado <br><small style="font-weight:400">Resgatados pelo Amor</small></span><span class="schedule-time">19h</span></div>
+                        <div class="schedule-row"><span class="schedule-day">Sábado <br><small style="font-weight:400">Resgatados pelo Amor (Capela Boa Esperança)</small></span><span class="schedule-time">19h</span></div>
                     </div>
                 </div>
             </div>
@@ -707,10 +707,10 @@
     let pixPayloadAtual = "";
 
     document.addEventListener("DOMContentLoaded", function () {
-        const modalDoacao = document.getElementById("modalDoacao");
+        const modalOferta = document.getElementById("modalOferta");
         const copyBtn = document.getElementById("copy-pix-btn");
 
-        modalDoacao.addEventListener("shown.bs.modal", function () {
+        modalOferta.addEventListener("shown.bs.modal", function () {
             generateDonationQR();
         });
 
